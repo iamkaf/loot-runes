@@ -6,7 +6,7 @@ plugins {
     id("com.iamkaf.teakit") version "0.19.0"
 }
 
-stonecutter active "26.2".let { multiloaderStonecutter.active(it) }
+stonecutter active "26.4".let { multiloaderStonecutter.active(it) }
 
 multiloaderArtifacts {
     horizontalMerge {

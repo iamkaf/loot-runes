@@ -15,7 +15,11 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+//? if >=26.4 {
+import net.minecraft.client.gui.GuiPipeline;
+//?} else {
+/*import net.minecraft.client.renderer.RenderPipelines;
+*///?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -79,7 +83,22 @@ public final class RuneTabletScreen extends Screen {
     }
 
     //? if >=26.1 {
+    //? if >=26.4 {
     @Override
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        int left = (width - IMAGE_WIDTH) / 2;
+        int top = (height - IMAGE_HEIGHT) / 2;
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, left, top, 0, 0, IMAGE_WIDTH, IMAGE_HEIGHT, IMAGE_WIDTH, IMAGE_HEIGHT);
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        drawContent(graphics);
+    }
+    //?} else {
+    /*@Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractBackground(graphics, mouseX, mouseY, partialTick);
         int left = (width - IMAGE_WIDTH) / 2;
@@ -92,6 +111,7 @@ public final class RuneTabletScreen extends Screen {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         drawContent(graphics);
     }
+    *///?}
 
     private void drawContent(GuiGraphicsExtractor graphics) {
         int left = (width - IMAGE_WIDTH) / 2;
@@ -190,7 +210,10 @@ public final class RuneTabletScreen extends Screen {
     /*private static void drawRuneIcon(GuiGraphics graphics, RuneId id, int x, int y) {*/
         String path = id == null ? "locked" : id.value();
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                //? if >=26.4
+                GuiPipeline.TEXTURED,
+                //? if <26.4
+                /*RenderPipelines.GUI_TEXTURED,*/
                 Constants.resource("textures/gui/runes/" + path + ".png"),
                 x,
                 y,
