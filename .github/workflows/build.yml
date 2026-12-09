@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    uses: iamkaf/multiloader-conventions/.github/workflows/mod-build.yml@1173050555522bed3cb570e3016c276b0e5c03f4
+    uses: iamkaf/multiloader-conventions/.github/workflows/mod-build.yml@8a3a34def0ce8b3fb7e5e92d497fe0779f298325
     with:
       max-parallel: 20
       horizontal-jars: true
