@@ -8,6 +8,7 @@
 - Added six unlockable playtest runes that modify natural mob drops.
 - Added per-player rune progress and loadouts that persist with the world.
 - Added Forge support alongside Fabric and NeoForge.
+- Added Forge support for Minecraft 26.4.
 
 ### Changed
 
