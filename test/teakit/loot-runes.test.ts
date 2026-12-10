@@ -37,12 +37,12 @@ describe("Loot Runes", () => {
       );
 
       await ctx.commands.batch([
+        "/fill -2 69 -2 7 69 2 minecraft:stone replace",
+        "/fill -2 70 -2 7 74 2 minecraft:air replace",
+        "/tp @s 0.5 70 0.5",
         "/gamemode survival @s",
         // Resistance V blocks all damage, so the survival phase cannot kill the player.
         "/effect give @s minecraft:resistance infinite 4 true",
-        "/tp @s 0.5 70 0.5",
-        "/fill -2 69 -2 7 69 2 minecraft:stone replace",
-        "/fill -2 70 -2 7 74 2 minecraft:air replace",
         "/item replace entity @s weapon.mainhand with lootrunes:rune_tablet",
       ]);
 
